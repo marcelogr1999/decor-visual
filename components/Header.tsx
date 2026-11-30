@@ -71,18 +71,18 @@ export function Header() {
       >
         <nav className="flex flex-col gap-1 px-6 pb-4">
           <Link
-            href="/#quem-somos"
-            onClick={() => setMenuOpen(false)}
-            className="py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Quem Somos
-          </Link>
-          <Link
             href="/#servicos"
             onClick={() => setMenuOpen(false)}
             className="py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             Serviços
+          </Link>
+          <Link
+            href="/#quem-somos"
+            onClick={() => setMenuOpen(false)}
+            className="py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Quem Somos
           </Link>
           <Link
             href="/#contato"
