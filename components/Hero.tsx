@@ -150,7 +150,8 @@ export function Hero({ slides, title, subtitle }: HeroProps) {
               fontWeight: 800,
             }}
           >
-            {title ? (
+            {/* Consider updating this if title is correctly formatted coming from Sanity */}
+            {false ? (
               <span className="block">{title}</span>
             ) : (
               <>
@@ -166,7 +167,7 @@ export function Hero({ slides, title, subtitle }: HeroProps) {
                     ARTE
                   </span>
                 </span>
-                <span className="block">no spotlight</span>
+                <span className="block">em destaque</span>
               </>
             )}
           </h1>

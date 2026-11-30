@@ -1,1 +1,1 @@
-export const SITE_URL = "decorvisualcomunicacao.com.br";
+export const SITE_URL = "https://decorvisualcomunicacao.com.br";
