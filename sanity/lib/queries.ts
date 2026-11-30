@@ -23,6 +23,7 @@ export const ALL_CLIENTS_QUERY = groq`
 
 export const HOMEPAGE_QUERY = groq`
   *[_type == "homepage"][0] {
+    _updatedAt,
     heroTitle,
     heroSubtitle,
     aboutText
@@ -31,6 +32,7 @@ export const HOMEPAGE_QUERY = groq`
 
 export const ALL_SERVICES_QUERY = groq`
   *[_type == "service"] | order(_createdAt asc) {
+    _updatedAt,
     title,
     "slug": slug.current,
     shortDescription,

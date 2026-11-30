@@ -26,7 +26,7 @@ export default async function Home() {
     <>
       <Hero 
         slides={heroSlides} 
-        title={homepage?.heroTitle} 
+        title={homepage?.heroTitle || "Comunicação visual em Curitiba"}
         subtitle={homepage?.heroSubtitle} 
       />
       <ServiceGrid services={services} />

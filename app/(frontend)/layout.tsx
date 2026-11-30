@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { client } from "@/sanity/lib/client";
 import { SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { urlForImage } from "@/sanity/lib/image";
+import { SITE_URL } from "@/lib/site";
 
 const sans = DM_Sans({
   variable: "--font-sans",
@@ -23,9 +24,17 @@ const display = Outfit({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await client.fetch(SETTINGS_QUERY);
-  if (!settings) return { title: "DECOR Visual" };
+  if (!settings) {
+    return {
+      metadataBase: new URL(SITE_URL),
+      alternates: { canonical: "/" },
+      title: "DECOR Visual",
+    };
+  }
 
   return {
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical: "/" },
     title: {
       default: `${settings.companyName} — ${settings.tagline}`,
       template: `%s | ${settings.companyName}`,
@@ -50,6 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: "pt_BR",
       siteName: settings.companyName,
+      url: SITE_URL,
       title: `${settings.companyName} — ${settings.tagline}`,
       description: settings.description,
       images: settings.ogImage ? [
@@ -79,11 +89,20 @@ export default async function RootLayout({
     description: settings.description,
     telephone: settings.phone,
     email: settings.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: settings.address,
+    url: SITE_URL,
+    areaServed: {
+      "@type": "City",
+      name: "Curitiba",
     },
-    url: "https://decorvisual.com.br",
+    address: settings.address
+      ? {
+          "@type": "PostalAddress",
+          streetAddress: settings.address,
+          addressLocality: "Curitiba",
+          addressRegion: "PR",
+          addressCountry: "BR",
+        }
+      : undefined,
   } : null;
 
   return (

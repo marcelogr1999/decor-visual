@@ -6,6 +6,7 @@ import { client } from "@/sanity/lib/client";
 import { SERVICE_BY_SLUG_QUERY, ALL_SERVICES_QUERY } from "@/sanity/lib/queries";
 import { urlForImage } from "@/sanity/lib/image";
 import { PortableText } from "@portabletext/react";
+import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 60; // revalidate at most every 60 seconds
 
@@ -29,9 +30,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: service.title,
     description: service.shortDescription,
+    alternates: {
+      canonical: `${SITE_URL}/servicos/${slug}`,
+    },
     openGraph: {
       title: `${service.title} | DECOR Visual`,
       description: service.shortDescription,
+      url: `${SITE_URL}/servicos/${slug}`,
       images: service.mainImage ? [{ url: urlForImage(service.mainImage)?.width(1200).height(630).url() || "" }] : [],
     },
   };
@@ -54,6 +59,7 @@ export default async function ServicePage({ params }: PageProps) {
     provider: {
       "@type": "LocalBusiness",
       name: "DECOR Visual",
+      url: SITE_URL,
     },
   };
 
